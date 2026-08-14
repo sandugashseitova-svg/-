@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Переход в новое состояние — Сандугаш Сеитова</title>
+<meta name="description" content="Авторская программа Сандугаш Сеитовой «Переход в новое состояние». Начните с диагностической встречи и определите, из какого состояния вы живёте сейчас и в какое хотите перейти.">
+<style>
+  :root{
+    --bg:#f7f3ee; --paper:#fffdf9; --text:#292622; --muted:#756f68;
+    --accent:#8a6652; --accent2:#c6a58f; --line:#e4dbd2;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+  a{text-decoration:none;color:inherit}
+  .wrap{max-width:1120px;margin:auto;padding:0 28px}
+  header{padding:24px 0;position:absolute;top:0;left:0;right:0;z-index:2}
+  nav{display:flex;justify-content:space-between;align-items:center}
+  .logo{font-size:15px;letter-spacing:.08em;text-transform:uppercase}
+  .navlinks{display:flex;gap:26px;font-size:14px;color:#625c55}
+  .hero{min-height:92vh;display:flex;align-items:center;padding:130px 0 80px;background:
+    radial-gradient(circle at 80% 25%,#e7d8cc 0,transparent 34%),
+    linear-gradient(135deg,#f7f3ee 0%,#efe7df 100%)}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:70px;align-items:center}
+  .eyebrow{font-size:13px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+  h1{font-family:Georgia,serif;font-size:clamp(44px,6vw,76px);font-weight:400;line-height:1.03;margin:0 0 26px}
+  .lead{font-size:21px;max-width:680px;color:#514b45;margin-bottom:34px}
+  .btn{display:inline-block;background:var(--accent);color:white;padding:16px 28px;border-radius:4px;font-weight:600}
+  .btn:hover{opacity:.9}
+  .hero-card{background:rgba(255,253,249,.72);border:1px solid rgba(138,102,82,.2);padding:42px;border-radius:2px;box-shadow:0 20px 60px rgba(55,42,33,.08)}
+  .hero-card .big{font-family:Georgia,serif;font-size:29px;line-height:1.25;margin-bottom:20px}
+  .hero-card p{color:var(--muted)}
+  section{padding:100px 0}
+  .section-head{max-width:760px;margin-bottom:52px}
+  .section-head h2{font-family:Georgia,serif;font-weight:400;font-size:48px;line-height:1.1;margin:0 0 18px}
+  .section-head p{font-size:18px;color:var(--muted)}
+  .states{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .state{padding:38px;background:var(--paper);border:1px solid var(--line)}
+  .state h3{font-family:Georgia,serif;font-size:28px;font-weight:400;margin:0 0 20px}
+  .state.from h3{color:#8a7770}.state.to h3{color:var(--accent)}
+  .state p{font-size:20px;line-height:1.7;margin:0}
+  .dark{background:#302b27;color:#f8f2ec}
+  .dark .section-head p{color:#c8beb6}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .step{padding:34px;border:1px solid #514a44}
+  .num{font-size:13px;letter-spacing:.15em;color:#c6a58f;margin-bottom:24px}
+  .step h3{font-family:Georgia,serif;font-size:27px;font-weight:400;margin:0 0 12px}
+  .step p{color:#d1c8c0;margin:0}
+  .program{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+  .program-list{border-top:1px solid var(--line)}
+  .program-item{padding:24px 0;border-bottom:1px solid var(--line)}
+  .program-item strong{display:block;font-family:Georgia,serif;font-size:23px;font-weight:400;margin-bottom:6px}
+  .program-item span{color:var(--muted)}
+  .quote{font-family:Georgia,serif;font-size:34px;line-height:1.35;margin:0}
+  .author{color:var(--muted);margin-top:20px}
+  .diagnostic{background:linear-gradient(135deg,#e9ddd3,#f7f3ee);text-align:center}
+  .diagnostic h2{font-family:Georgia,serif;font-size:52px;font-weight:400;line-height:1.1;margin:0 auto 20px;max-width:780px}
+  .diagnostic p{max-width:700px;margin:0 auto 32px;font-size:19px;color:#5f5851}
+  .small{font-size:13px;color:#81786f;margin-top:18px}
+  footer{padding:35px 0;color:#81786f;font-size:13px}
+  @media(max-width:800px){
+    .navlinks{display:none}
+    .hero-grid,.program,.states{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    section{padding:70px 0}
+    .hero{min-height:auto}
+    .hero-card{padding:28px}
+    .section-head h2{font-size:39px}
+    .diagnostic h2{font-size:40px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav>
+      <div class="logo">Сандугаш Сеитова</div>
+      <div class="navlinks">
+        <a href="#program">Программа</a>
+        <a href="#diagnostic">Диагностика</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Авторская программа сопровождения</div>
+      <h1>Переход<br>в новое состояние</h1>
+      <p class="lead">Новая жизнь начинается не с того, что вы делаете. Она начинается с состояния, из которого вы действуете.</p>
+      <a class="btn" href="#diagnostic">Записаться на диагностику</a>
+    </div>
+    <div class="hero-card">
+      <div class="big">А что, если дело не в том, что вы недостаточно стараетесь?</div>
+      <p>Иногда человек годами пытается изменить обстоятельства, отношения, доход или себя — но снова приходит к тому же результату.</p>
+      <p>Потому что действует из прежнего состояния.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Точка А → Точка Б</div>
+      <h2>Сначала важно увидеть, из какого состояния вы живёте сейчас.</h2>
+      <p>На диагностике мы не будем искать «что с вами не так». Мы разберём, что именно удерживает вас в привычной точке и куда вы хотите прийти.</p>
+    </div>
+    <div class="states">
+      <div class="state from">
+        <h3>То, что может быть сейчас</h3>
+        <p>нехватка → жертва → страх → обида → бессилие → зависимость → тревога → ожидание</p>
+      </div>
+      <div class="state to">
+        <h3>То, к чему можно перейти</h3>
+        <p>изобилие → опора → спокойствие → любовь → уверенность → свобода → проявленность → действие</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Диагностическая встреча</div>
+      <h2>30 минут, чтобы увидеть свою точку и следующий шаг.</h2>
+      <p>Это первая встреча перед программой. Вы получите ясность о своём текущем состоянии, желаемом результате и возможном маршруте перехода.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">01 — ТОЧКА А</div>
+        <h3>Где вы сейчас?</h3>
+        <p>Определим состояние, из которого вы принимаете решения, строите отношения и двигаетесь к результатам.</p>
+      </div>
+      <div class="step">
+        <div class="num">02 — ТОЧКА Б</div>
+        <h3>Куда вы хотите прийти?</h3>
+        <p>Сформулируем желаемый результат и новое состояние, из которого он становится возможным.</p>
+      </div>
+      <div class="step">
+        <div class="num">03 — МАРШРУТ</div>
+        <h3>Что мешает переходу?</h3>
+        <p>Увидим привычные реакции и сценарии, которые возвращают вас в прежнюю точку.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="wrap program">
+    <div>
+      <div class="eyebrow">8 недель сопровождения</div>
+      <h2 style="font-family:Georgia,serif;font-size:48px;font-weight:400;line-height:1.1;margin:0 0 22px">Не просто понять. Начать жить из нового состояния.</h2>
+      <p style="font-size:18px;color:var(--muted)">После диагностики мы можем продолжить путь в авторской программе «Переход в новое состояние».</p>
+      <p style="font-size:18px;color:var(--muted)">Формат сочетает индивидуальную работу, практики, задания между встречами, медитации и поддержку в процессе изменений.</p>
+    </div>
+    <div class="program-list">
+      <div class="program-item"><strong>1. Осознание</strong><span>Увидеть своё состояние, привычные реакции и сценарии.</span></div>
+      <div class="program-item"><strong>2. Опора</strong><span>Перестать действовать из страха, нехватки и зависимости.</span></div>
+      <div class="program-item"><strong>3. Новое состояние</strong><span>Сформировать внутреннюю опору и новые способы реагирования.</span></div>
+      <div class="program-item"><strong>4. Проявленность</strong><span>Перевести новое состояние в реальные решения и действия.</span></div>
+      <div class="program-item"><strong>5. Закрепление</strong><span>Научиться поддерживать новое состояние в повседневной жизни.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="quote">«Я не учу жить. Я помогаю увидеть состояние, из которого вы живёте, и перейти в то, из которого создаётся желаемый результат.»</p>
+    <p class="author">— Сандугаш Сеитова</p>
+  </div>
+</section>
+
+<section id="diagnostic" class="diagnostic">
+  <div class="wrap">
+    <div class="eyebrow">Начните с себя</div>
+    <h2>Возможно, вам сейчас не нужен ещё один совет.</h2>
+    <p>Возможно, вам нужно увидеть, из какого состояния вы создаёте свою жизнь — и что изменится, если начать действовать из другого.</p>
+    <a class="btn" href="https://wa.me/77784104945?text=Здравствуйте!%20Хочу%20записаться%20на%20диагностику">Хочу на диагностику</a>
+    <div class="small">Нажмите кнопку, чтобы написать и узнать ближайшие даты.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Сандугаш Сеитова · «Переход в новое состояние»</div>
+</footer>
+</body>
+</html>
